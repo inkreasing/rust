@@ -1,7 +1,7 @@
 use rustc_ast::mut_visit::*;
 use rustc_ast::token::Delimiter;
 use rustc_ast::visit::AssocCtxt;
-use rustc_ast::{self as ast};
+use rustc_ast::{self as ast, Safety};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_span::{DUMMY_SP, Ident};
 use smallvec::{SmallVec, smallvec};
@@ -22,6 +22,7 @@ pub(crate) fn placeholder(
                 delim: Delimiter::Parenthesis,
                 tokens: ast::tokenstream::TokenStream::new(Vec::new()),
             }),
+            safety: Safety::Default,
         })
     }
 
@@ -298,7 +299,7 @@ impl MutVisitor for PlaceholderExpander {
 
     fn flat_map_item(&mut self, item: Box<ast::Item>) -> SmallVec<[Box<ast::Item>; 1]> {
         match item.kind {
-            ast::ItemKind::MacCall(_) => self.remove(item.id).make_items(),
+            ast::ItemKind::MacCall(..) => self.remove(item.id).make_items(),
             _ => walk_flat_map_item(self, item),
         }
     }

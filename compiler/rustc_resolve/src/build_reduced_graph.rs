@@ -994,7 +994,7 @@ impl<'a, 'ra, 'tcx> DefCollector<'a, 'ra, 'tcx> {
             | ItemKind::ConstBlock(..)
             | ItemKind::TestBinderConstraints(..) => {}
 
-            ItemKind::MacroDef(..) | ItemKind::MacCall(_) | ItemKind::DelegationMac(..) => {
+            ItemKind::MacroDef(..) | ItemKind::MacCall(..) | ItemKind::DelegationMac(..) => {
                 unreachable!()
             }
         }

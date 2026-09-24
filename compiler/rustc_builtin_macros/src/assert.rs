@@ -2,7 +2,7 @@ mod context;
 
 use rustc_ast::token::Delimiter;
 use rustc_ast::tokenstream::TokenStream;
-use rustc_ast::{Expr, ExprKind, Path, UnOp, token};
+use rustc_ast::{Expr, ExprKind, Path, Safety, UnOp, token};
 use rustc_ast_pretty::pprust;
 use rustc_errors::PResult;
 use rustc_expand::base::{DummyResult, ExpandResult, ExtCtxt, MacEager, MacroExpanderResult};
@@ -46,7 +46,13 @@ pub(crate) fn expand_assert<'cx>(
     let expr = if let Some(tokens) = custom_message {
         let then = cx.expr_macro_call(
             call_site_span,
-            cx.macro_call(call_site_span, panic_path(), Delimiter::Parenthesis, tokens),
+            cx.macro_call(
+                call_site_span,
+                panic_path(),
+                Delimiter::Parenthesis,
+                tokens,
+                Safety::Default,
+            ),
         );
         expr_if_not(cx, call_site_span, cond_expr, then, None)
     }

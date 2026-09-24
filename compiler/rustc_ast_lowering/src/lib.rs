@@ -684,6 +684,7 @@ fn index_ast<'tcx>(
                         delim: Delimiter::Parenthesis,
                         tokens: TokenStream::new(Vec::new()),
                     }),
+                    safety: ast::Safety::Default,
                 })),
                 tokens: None,
             })

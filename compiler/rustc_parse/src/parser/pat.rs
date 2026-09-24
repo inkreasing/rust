@@ -1324,7 +1324,7 @@ impl<'a> Parser<'a> {
     fn parse_pat_mac_invoc(&mut self, path: Path) -> PResult<'a, PatKind> {
         self.bump();
         let args = self.parse_delim_args()?;
-        let mac = Box::new(MacCall { path, args });
+        let mac = Box::new(MacCall { path, args, safety: ast::Safety::Default });
         Ok(PatKind::MacCall(mac))
     }
 

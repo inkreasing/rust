@@ -5,7 +5,7 @@ use rustc_ast::tokenstream::TokenStream;
 use rustc_ast::util::literal;
 use rustc_ast::{
     self as ast, AnonConst, AttrItem, AttrVec, BlockCheckMode, Expr, LocalKind, MatchKind, PatKind,
-    Path, UnOp, attr, token, tokenstream,
+    Path, Safety, UnOp, attr, token, tokenstream,
 };
 use rustc_span::{DUMMY_SP, Ident, Span, Spanned, Symbol, kw, sym};
 use thin_vec::{ThinVec, thin_vec};
@@ -77,6 +77,7 @@ impl<'a> ExtCtxt<'a> {
         path: Path,
         delim: Delimiter,
         tokens: TokenStream,
+        safety: Safety,
     ) -> Box<ast::MacCall> {
         Box::new(ast::MacCall {
             path,
@@ -85,6 +86,7 @@ impl<'a> ExtCtxt<'a> {
                 delim,
                 tokens,
             }),
+            safety,
         })
     }
 

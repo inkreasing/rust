@@ -2,7 +2,7 @@ use rustc_ast::token::{self, Delimiter, IdentKind};
 use rustc_ast::tokenstream::{DelimSpan, TokenStream, TokenTree};
 use rustc_ast::{
     BinOpKind, BorrowKind, DUMMY_NODE_ID, DelimArgs, Expr, ExprKind, ItemKind, MacCall, Mutability,
-    Path, Stmt, StructRest, UnOp, UseTree, UseTreeAndId, UseTreeKind,
+    Path, Safety, Stmt, StructRest, UnOp, UseTree, UseTreeAndId, UseTreeKind,
 };
 use rustc_ast_pretty::pprust;
 use rustc_data_structures::fx::FxHashSet;
@@ -177,6 +177,7 @@ impl<'cx, 'a> Context<'cx, 'a> {
                     delim: Delimiter::Parenthesis,
                     tokens: initial.into_iter().chain(captures).collect::<TokenStream>(),
                 }),
+                safety: Safety::Default,
             })),
         )
     }

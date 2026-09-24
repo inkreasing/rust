@@ -133,6 +133,7 @@ pub(crate) fn expand_kernel(
             ecx.std_path(span, &[sym::unimplemented]),
             Delimiter::Parenthesis,
             TokenStream::default(),
+            ast::Safety::Default,
         ),
     );
     let stmt = ecx.stmt_expr(macro_expr);

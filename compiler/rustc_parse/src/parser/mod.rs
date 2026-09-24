@@ -1266,6 +1266,15 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// Parses macro unsafety: `unsafe` or nothing
+    fn parse_unsafe(&mut self, case: Case) -> Safety {
+        if self.eat_keyword_case(exp!(Unsafe), case) {
+            Safety::Unsafe(self.prev_token_uninterpolated_span())
+        } else {
+            Safety::Default
+        }
+    }
+
     /// Parses constness: `const` or nothing.
     fn parse_constness(&mut self, case: Case) -> Const {
         self.parse_constness_(case, false)

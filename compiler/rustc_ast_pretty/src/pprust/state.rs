@@ -1674,6 +1674,7 @@ impl<'a> State<'a> {
     }
 
     fn print_mac(&mut self, m: &ast::MacCall) {
+        self.print_safety(m.safety);
         self.print_mac_common(
             Some(MacHeader::Path(&m.path)),
             true,

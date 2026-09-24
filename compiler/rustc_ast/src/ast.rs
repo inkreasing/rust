@@ -2033,6 +2033,7 @@ pub enum ClosureBinder {
 pub struct MacCall {
     pub path: Path,
     pub args: Box<DelimArgs>,
+    pub safety: Safety,
 }
 
 impl MacCall {
@@ -4412,7 +4413,7 @@ impl ItemKind {
             | ItemKind::ForeignMod(_)
             | ItemKind::GlobalAsm(_)
             | ItemKind::Impl(_)
-            | ItemKind::MacCall(_)
+            | ItemKind::MacCall(..)
             | ItemKind::DelegationMac(_)
             | ItemKind::TestBinderConstraints(_) => None,
         }

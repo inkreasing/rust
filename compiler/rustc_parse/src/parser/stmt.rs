@@ -255,7 +255,7 @@ impl<'a> Parser<'a> {
             _ => MacStmtStyle::NoBraces,
         };
 
-        let mac = Box::new(MacCall { path, args });
+        let mac = Box::new(MacCall { path, args, safety: ast::Safety::Default });
 
         let kind = if (style == MacStmtStyle::Braces
             && !matches!(self.token.kind, token::Dot | token::Question))

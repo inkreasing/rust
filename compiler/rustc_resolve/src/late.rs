@@ -3221,7 +3221,7 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
 
             ItemKind::ExternCrate(..) => self.use_items.push(item),
 
-            ItemKind::MacCall(_) | ItemKind::DelegationMac(..) => {
+            ItemKind::MacCall(..) | ItemKind::DelegationMac(..) => {
                 panic!("unexpanded macro in resolve!")
             }
 
