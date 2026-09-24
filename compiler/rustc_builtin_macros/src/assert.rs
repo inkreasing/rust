@@ -1,6 +1,7 @@
 mod context;
 
 use rustc_ast::token::Delimiter;
+use rustc_ast::Safety;
 use rustc_ast::tokenstream::TokenStream;
 use rustc_ast::{Expr, ExprKind, Path, UnOp, token};
 use rustc_ast_pretty::pprust;
@@ -46,7 +47,8 @@ pub(crate) fn expand_assert<'cx>(
     let expr = if let Some(tokens) = custom_message {
         let then = cx.expr_macro_call(
             call_site_span,
-            cx.macro_call(call_site_span, panic_path(), Delimiter::Parenthesis, tokens),
+            // TODO: i think this may also be correct since it just calls the panic macro?
+            cx.macro_call(call_site_span, panic_path(), Delimiter::Parenthesis, tokens, Safety::Default),
         );
         expr_if_not(cx, call_site_span, cond_expr, then, None)
     }

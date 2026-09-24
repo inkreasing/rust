@@ -2033,6 +2033,7 @@ pub enum ClosureBinder {
 pub struct MacCall {
     pub path: Path,
     pub args: Box<DelimArgs>,
+    pub safety: Safety,
 }
 
 impl MacCall {

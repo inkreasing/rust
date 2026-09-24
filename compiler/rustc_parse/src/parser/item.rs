@@ -384,7 +384,9 @@ impl<'a> Parser<'a> {
                 fn_parse_mode,
                 Case::Insensitive,
             );
-        } else if macros_allowed && self.check_path() {
+        // TODO: parse_safety allows `safe`, which i probably don't want.
+        // maybe i want to still use it and have a special diagnostic?
+        } else if macros_allowed && let safety = self.parse_safety(case) && self.check_path() {
             // Detect `field_name: Type` or `self: Type` inside a trait body and emit
             // a clearer diagnostic before falling through to the macro invocation path.
             let is_field_in_trait = fn_parse_mode.context == FnContext::Trait
@@ -397,7 +399,7 @@ impl<'a> Parser<'a> {
                 self.recover_missing_kw_before_item()?;
             }
             // MACRO INVOCATION ITEM
-            ItemKind::MacCall(Box::new(self.parse_item_macro(vis)?))
+            ItemKind::MacCall(Box::new(self.parse_item_macro(vis, safety)?))
         } else {
             return Ok(None);
         };
@@ -598,7 +600,7 @@ impl<'a> Parser<'a> {
     }
 
     /// Parses an item macro, e.g., `item!();`.
-    fn parse_item_macro(&mut self, vis: &Visibility) -> PResult<'a, MacCall> {
+    fn parse_item_macro(&mut self, vis: &Visibility, safety: Safety) -> PResult<'a, MacCall> {
         let path = self.parse_path(PathStyle::Mod)?; // `foo::bar`
         self.expect(exp!(Bang))?; // `!`
         match self.parse_delim_args() {
@@ -606,7 +608,7 @@ impl<'a> Parser<'a> {
             Ok(args) => {
                 self.eat_semi_for_macro_if_needed(&args, Some(&path));
                 self.complain_if_pub_macro(vis, false);
-                Ok(MacCall { path, args })
+                Ok(MacCall { path, args, safety })
             }
 
             Err(mut err) => {

@@ -4,7 +4,7 @@ use rustc_ast::{
     self as ast, BoundAsyncness, BoundConstness, BoundPolarity, DUMMY_NODE_ID, FnPtrTy, FnRetTy,
     GenericBound, GenericBounds, GenericParam, Generics, Lifetime, MacCall, Mutability, Path,
     Pinnedness, PolyTraitRef, PreciseCapturingArg, TraitBoundModifiers, TraitObjectSyntax, Ty,
-    TyKind, TyPatKind, UnsafeBinderTy,
+    TyKind, TyPatKind, UnsafeBinderTy, Safety
 };
 use rustc_errors::{Applicability, Diag, E0516, PResult};
 use rustc_span::{ErrorGuaranteed, Ident, Span, kw, sym};
@@ -1134,7 +1134,8 @@ impl<'a> Parser<'a> {
         let path = self.parse_path_inner(PathStyle::Type, ty_generics)?;
         if self.eat(exp!(Bang)) {
             // Macro invocation in type position
-            Ok(TyKind::MacCall(Box::new(MacCall { path, args: self.parse_delim_args()? })))
+            // TODO
+            Ok(TyKind::MacCall(Box::new(MacCall { path, args: self.parse_delim_args()?, safety: Safety::Default })))
         } else if allow_plus == AllowPlus::Yes && self.check_plus() {
             // `Trait1 + Trait2 + 'a`
             self.finish_parsing_bare_trait_object_ty(
