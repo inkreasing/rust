@@ -1,18 +1,8 @@
-error: `default` is not followed by an item
-  --> $DIR/impl-parsing-2.rs:3:1
+error: expected one of `!` or `::`, found `<eof>`
+  --> $DIR/impl-parsing-2.rs:3:16
    |
 LL | default unsafe FAIL
-   | ^^^^^^^ the `default` qualifier
-   |
-   = note: only `fn`, `const`, `type`, or `impl` items may be prefixed by `default`
+   |                ^^^^ expected one of `!` or `::`
 
-error: expected item, found keyword `unsafe`
-  --> $DIR/impl-parsing-2.rs:3:9
-   |
-LL | default unsafe FAIL
-   |         ^^^^^^ expected item
-   |
-   = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>
-
-error: aborting due to 2 previous errors
+error: aborting due to 1 previous error
 

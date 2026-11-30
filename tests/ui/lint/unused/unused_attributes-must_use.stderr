@@ -4,7 +4,7 @@ error: the `must_use` attribute cannot be used on macro calls
 LL | #[must_use]
    |   ^^^^^^^^
 ...
-LL | global_asm!("");
+LL | unsafe global_asm!("");
    |
    = help: the `must_use` attribute can be applied to data types, functions, and traits
    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!

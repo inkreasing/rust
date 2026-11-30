@@ -12,7 +12,7 @@
 
 fn foo<const N: usize>() {}
 
-core::arch::global_asm!("/* {} */", sym foo::<{
+unsafe core::arch::global_asm!("/* {} */", sym foo::<{
     || {};
     0
 }>);

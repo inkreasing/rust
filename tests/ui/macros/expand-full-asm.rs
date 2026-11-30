@@ -24,4 +24,4 @@ fn main() {
     unsafe { asm!(a!()); }
 }
 
-global_asm!(a!());
+unsafe global_asm!(a!());
