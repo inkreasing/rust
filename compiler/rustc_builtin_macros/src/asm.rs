@@ -639,7 +639,7 @@ pub(super) fn expand_global_asm<'cx>(
                 Ok(inline_asm) => MacEager::items(smallvec![ecx.item(
                     sp,
                     ast::AttrVec::new(),
-                    ast::ItemKind::GlobalAsm(Box::new(inline_asm))
+                    ast::ItemKind::GlobalAsm(Box::new(inline_asm), ecx.current_expansion.safety)
                 )]),
                 Err(guar) => DummyResult::any(sp, guar),
             }

@@ -3203,7 +3203,7 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
                 }
             }
 
-            ItemKind::ForeignMod(_) | ItemKind::GlobalAsm(_) => {
+            ItemKind::ForeignMod(_) | ItemKind::GlobalAsm(..) => {
                 visit::walk_item(self, item);
             }
 

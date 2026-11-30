@@ -1180,6 +1180,7 @@ pub struct ExpansionData {
     /// Some parent node that is close to this macro call
     pub lint_node_id: NodeId,
     pub is_trailing_mac: bool,
+    pub safety: Safety,
 }
 
 /// One of these is made during expansion and incrementally updated as we go;
@@ -1232,6 +1233,7 @@ impl<'a> ExtCtxt<'a> {
                 dir_ownership: DirOwnership::Owned { relative: None },
                 lint_node_id: ast::CRATE_NODE_ID,
                 is_trailing_mac: false,
+                safety: Safety::Default,
             },
             force_mode: false,
             expansions: FxIndexMap::default(),

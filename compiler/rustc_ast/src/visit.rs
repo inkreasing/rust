@@ -866,8 +866,8 @@ macro_rules! common_visitor_and_walkers {
                         visit_visitable!(vis, safety, ident, mod_kind),
                     ItemKind::ForeignMod(nm) =>
                         visit_visitable!(vis, nm),
-                    ItemKind::GlobalAsm(asm) =>
-                        visit_visitable!(vis, asm),
+                    ItemKind::GlobalAsm(asm, s) =>
+                        visit_visitable!(vis, asm, s),
                     ItemKind::TyAlias(ty_alias) =>
                         visit_visitable!(vis, ty_alias),
                     ItemKind::Enum(ident, generics, enum_definition) =>

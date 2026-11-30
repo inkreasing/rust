@@ -1,3 +1,4 @@
+use rustc_ast::Safety;
 use rustc_ast::token::Delimiter;
 use rustc_ast::tokenstream::TokenStream;
 use rustc_expand::base::*;

@@ -317,7 +317,19 @@ impl<'hir> LoweringContext<'_, 'hir> {
                     .arena
                     .alloc_from_iter(fm.items.iter().map(|x| self.lower_foreign_item_ref(x))),
             },
-            ItemKind::GlobalAsm(asm) => {
+            ItemKind::GlobalAsm(asm, safety) => {
+                assert!(
+                    !matches!(safety, Safety::Safe(_)),
+                    "should not have been created by the parser"
+                );
+                if *safety == Safety::Default {
+                    if span.edition().at_least_edition_future() {
+                        self.dcx().span_err(span, "global_asm requires unsafe");
+                    } else {
+                        self.dcx()
+                            .span_warn(span, "global_asm will require unsafe in a future edition");
+                    }
+                }
                 let asm = self.lower_inline_asm(span, asm);
                 let fake_body =
                     self.lower_body(|this| (&[], this.expr(span, hir::ExprKind::InlineAsm(asm))));

@@ -2130,6 +2130,10 @@ impl<'a, 'b> InvocationCollector<'a, 'b> {
             self.cx.resolver.register_glob_delegation(expn_id);
         }
         let vis = kind.placeholder_visibility();
+        let safety = match &kind {
+            InvocationKind::Bang { mac, .. } => mac.safety,
+            _ => ast::Safety::Default,
+        };
         self.invocations.push((
             Invocation {
                 kind,
@@ -2137,6 +2141,7 @@ impl<'a, 'b> InvocationCollector<'a, 'b> {
                 expansion_data: ExpansionData {
                     id: expn_id,
                     depth: self.cx.current_expansion.depth + 1,
+                    safety,
                     ..self.cx.current_expansion.clone()
                 },
             },

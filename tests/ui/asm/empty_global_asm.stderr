@@ -1,0 +1,8 @@
+warning: global_asm will require unsafe in a future edition
+  --> $DIR/empty_global_asm.rs:6:1
+   |
+LL | global_asm!("");
+   | ^^^^^^^^^^^^^^^
+
+warning: 1 warning emitted
+

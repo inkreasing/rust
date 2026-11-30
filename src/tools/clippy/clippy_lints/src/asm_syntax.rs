@@ -132,7 +132,7 @@ impl EarlyLintPass for InlineAsmX86IntelSyntax {
     }
 
     fn check_item(&mut self, cx: &EarlyContext<'_>, item: &Item) {
-        if let ItemKind::GlobalAsm(inline_asm) = &item.kind {
+        if let ItemKind::GlobalAsm(inline_asm, _) = &item.kind {
             check_asm_syntax(INLINE_ASM_X86_INTEL_SYNTAX, cx, inline_asm, item.span, AsmStyle::Intel);
         }
     }
@@ -146,7 +146,7 @@ impl EarlyLintPass for InlineAsmX86AttSyntax {
     }
 
     fn check_item(&mut self, cx: &EarlyContext<'_>, item: &Item) {
-        if let ItemKind::GlobalAsm(inline_asm) = &item.kind {
+        if let ItemKind::GlobalAsm(inline_asm, _) = &item.kind {
             check_asm_syntax(INLINE_ASM_X86_ATT_SYNTAX, cx, inline_asm, item.span, AsmStyle::Att);
         }
     }

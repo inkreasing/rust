@@ -4344,7 +4344,7 @@ pub enum ItemKind {
     /// E.g., `extern {}` or `extern "C" {}`.
     ForeignMod(ForeignMod),
     /// Module-level inline assembly (from `global_asm!()`).
-    GlobalAsm(Box<InlineAsm>),
+    GlobalAsm(Box<InlineAsm>, Safety),
     /// A type alias (`type`).
     ///
     /// E.g., `type Foo = Bar<u8>;`.
@@ -4411,7 +4411,7 @@ impl ItemKind {
 
             ItemKind::Use(_)
             | ItemKind::ForeignMod(_)
-            | ItemKind::GlobalAsm(_)
+            | ItemKind::GlobalAsm(..)
             | ItemKind::Impl(_)
             | ItemKind::MacCall(..)
             | ItemKind::DelegationMac(_)

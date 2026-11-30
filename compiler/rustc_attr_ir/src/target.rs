@@ -208,7 +208,8 @@ impl<'a> AstTarget<'a> {
             ast::ItemKind::Fn(f) => AstTarget::Fn(f),
             ast::ItemKind::Mod(s, i, mk) => AstTarget::Mod(s, i, mk),
             ast::ItemKind::ForeignMod(foreign_mod) => AstTarget::ForeignMod(foreign_mod),
-            ast::ItemKind::GlobalAsm(inline_asm) => AstTarget::GlobalAsm(inline_asm),
+            // FIXME(): idk if i should pass this through
+            ast::ItemKind::GlobalAsm(inline_asm, _) => AstTarget::GlobalAsm(inline_asm),
             ast::ItemKind::TyAlias(ty_alias) => AstTarget::TyAlias(ty_alias),
             ast::ItemKind::Enum(i, g, ed) => AstTarget::Enum(i, g, ed),
             ast::ItemKind::Struct(i, g, vd) => AstTarget::Struct(i, g, vd),
